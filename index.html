@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tracker360 - UTM Campaign Builder</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <header data-figma="header" data-component="true">
+    <nav data-figma="navigation">
+    <button data-variant="primary" data-state="default">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-area">
+                    <div class="logo">
+                        <i class="fas fa-chart-network"></i>
+                        <span>Tracker360</span>
+                    </div>
+                    <div class="tagline">Streamline marketing tracking with visually structured campaign URLs</div>
+                </div>
+                <div class="header-right">
+                    <button class="btn btn-outline" id="historyBtn">
+                        <i class="fas fa-history"></i> History
+                    </button>
+                    <button class="btn btn-primary" id="exportBtn">
+                        <i class="fas fa-download"></i> Export
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <main class="container">
+        <div class="app-title">
+            <h1>UTM Campaign Builder</h1>
+            <p>Create visually structured campaign URLs with live summaries. Fill in the details below to generate your tracking URL.</p>
+        </div>
+        
+        <div class="builder-container">
+            <section class="form-section">
+                <div class="section-title">
+                    <i class="fas fa-edit"></i>
+                    <h2>Campaign Details</h2>
+                </div>
+                
+                <form id="utmForm">
+                    <div class="form-group">
+                        <label for="websiteUrl" class="required">
+                            <i class="fas fa-link"></i> Website URL
+                        </label>
+                        <div class="input-group">
+                            <input type="url" id="websiteUrl" placeholder="https://example.com/product" value="https://mywebsite.com" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="campaignSource" class="required">
+                            <i class="fas fa-bullseye"></i> Campaign Source
+                        </label>
+                        <div class="input-group">
+                            <select id="campaignSource" required>
+                                <option value="google">Google</option>
+                                <option value="facebook">Facebook</option>
+                                <option value="instagram">Instagram</option>
+                                <option value="twitter">Twitter/X</option>
+                                <option value="linkedin">LinkedIn</option>
+                                <option value="newsletter">Newsletter</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="campaignMedium" class="required">
+                            <i class="fas fa-broadcast-tower"></i> Campaign Medium
+                        </label>
+                        <div class="input-group">
+                            <select id="campaignMedium" required>
+                                <option value="cpc">CPC (Pay-per-click)</option>
+                                <option value="email">Email</option>
+                                <option value="social">Social</option>
+                                <option value="organic">Organic</option>
+                                <option value="referral">Referral</option>
+                                <option value="banner">Banner</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="campaignName" class="required">
+                            <i class="fas fa-flag"></i> Campaign Name
+                        </label>
+                        <div class="input-group">
+                            <input type="text" id="campaignName" placeholder="Summer_Sale_2023" value="Summer_Sale_2023" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="campaignTerm">
+                            <i class="fas fa-key"></i> Campaign Term (Keywords)
+                        </label>
+                        <div class="input-group">
+                            <input type="text" id="campaignTerm" placeholder="running+shoes+summer">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="campaignContent">
+                            <i class="fas fa-ad"></i> Campaign Content
+                        </label>
+                        <div class="input-group">
+                            <input type="text" id="campaignContent" placeholder="textlink_or_banner">
+                        </div>
+                        <small style="color: var(--gray); margin-top: 6px; display: block;">Use to differentiate ads (e.g., textlink, banner, image)</small>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" id="resetBtn" class="btn btn-secondary">
+                            <i class="fas fa-redo"></i> Reset Form
+                        </button>
+                        <button type="submit" class="btn btn-success">
+                            <i class="fas fa-magic"></i> Generate UTM URL
+                        </button>
+                    </div>
+                </form>
+            </section>
+            
+            <section class="preview-section">
+                <div class="section-title">
+                    <i class="fas fa-eye"></i>
+                    <h2>Live Preview & Summary</h2>
+                </div>
+                
+                <div class="url-preview">
+                    <span class="base-url" id="previewBaseUrl">https://mywebsite.com</span>
+                    <span class="utm-params" id="previewParams">?utm_source=google&utm_medium=cpc&utm_campaign=Summer_Sale_2023</span>
+                </div>
+                
+                <div class="copy-section">
+                    <button id="copyBtn" class="btn btn-secondary">
+                        <i class="fas fa-copy"></i> Copy URL
+                    </button>
+                    <span id="copyStatus" class="copy-status"></span>
+                </div>
+                
+                <div class="summary-cards">
+                    <div class="summary-card">
+                        <h3>Campaign Source</h3>
+                        <p id="summarySource">google</p>
+                    </div>
+                    <div class="summary-card">
+                        <h3>Campaign Medium</h3>
+                        <p id="summaryMedium">cpc</p>
+                    </div>
+                    <div class="summary-card">
+                        <h3>Campaign Name</h3>
+                        <p id="summaryName">Summer_Sale_2023</p>
+                    </div>
+                    <div class="summary-card">
+                        <h3>Parameters Used</h3>
+                        <p id="summaryParams">3/5</p>
+                    </div>
+                </div>
+                
+                <div class="campaign-details">
+                    <h3>Campaign Breakdown</h3>
+                    <div class="detail-item">
+                        <span class="detail-label">Full URL:</span>
+                        <span id="fullUrl">https://mywebsite.com?utm_source=google&utm_medium=cpc&utm_campaign=Summer_Sale_2023</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">URL Length:</span>
+                        <span id="urlLength">78 characters</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Tracking Parameters:</span>
+                        <span id="trackingParams">utm_source, utm_medium, utm_campaign</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Generated:</span>
+                        <span id="generatedTime">Just now</span>
+                    </div>
+                </div>
+            </section>
+        </div>
+        
+        <div class="instructions">
+            <h3><i class="fas fa-info-circle"></i> How to Use This UTM Builder</h3>
+            <ol>
+                <li>Fill in your website URL (the page you want to track traffic to)</li>
+                <li>Select the source where your traffic will come from (e.g., Google, Facebook)</li>
+                <li>Choose the medium type (e.g., CPC for paid ads, email for newsletters)</li>
+                <li>Give your campaign a descriptive name (use underscores instead of spaces)</li>
+                <li>Optionally add keywords or content identifiers for more detailed tracking</li>
+                <li>Copy the generated UTM URL and use it in your marketing campaigns</li>
+            </ol>
+        </div>
+    </main>
+    
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Tracker360</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-home"></i> Home</a></li>
+                        <li><a href="#"><i class="fas fa-tools"></i> Features</a></li>
+                        <li><a href="#"><i class="fas fa-dollar-sign"></i> Pricing</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Resources</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-book"></i> Documentation</a></li>
+                        <li><a href="#"><i class="fas fa-video"></i> Tutorials</a></li>
+                        <li><a href="#"><i class="fas fa-blog"></i> Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Connect</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-envelope"></i> Contact Us</a></li>
+                        <li><a href="#"><i class="fab fa-twitter"></i> Twitter</a></li>
+                        <li><a href="#"><i class="fab fa-linkedin"></i> LinkedIn</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2023 Tracker360 UTM Builder. All rights reserved. This tool is designed to streamline marketing tracking.
+            </div>
+        </div>
+    </footer>
+    
+    <script src="script.js"></script>
+</body>
+</html>
